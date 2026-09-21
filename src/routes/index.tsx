@@ -49,7 +49,7 @@ function Hero() {
       <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-5 md:py-28 lg:py-36">
         <div className="md:col-span-3 text-primary-foreground">
           <div className="inline-flex items-center gap-2 rounded-full bg-gold/95 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-forest-deep">
-            <span className="h-2 w-2 rounded-full bg-forest-deep" /> Serunds Inc · 501(c)(3) Charity
+            <span className="h-2 w-2 rounded-full bg-forest-deep" /> SERUDS Inc · 501(c)(3) Charity
           </div>
           <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] md:text-6xl lg:text-7xl">
             Transforming lives,<br />
