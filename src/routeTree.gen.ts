@@ -9,76 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WomenEmpowermentRouteImport } from './routes/women-empowerment'
-import { Route as SponsorEducationRouteImport } from './routes/sponsor-education'
-import { Route as OrphanageRouteImport } from './routes/orphanage'
-import { Route as OldAgeHomeRouteImport } from './routes/old-age-home'
-import { Route as GroceriesRouteImport } from './routes/groceries'
-import { Route as DonateForChildrenRouteImport } from './routes/donate-for-children'
-import { Route as DonateEldersIndiaRouteImport } from './routes/donate-elders-india'
-import { Route as DonateRouteImport } from './routes/donate'
-import { Route as CrecheRouteImport } from './routes/creche'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CharityForFoodRouteImport } from './routes/charity-for-food'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BeneficiariesIdRouteImport } from './routes/beneficiaries.$id'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CharityForFoodRouteImport } from './routes/charity-for-food'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CrecheRouteImport } from './routes/creche'
+import { Route as DonateRouteImport } from './routes/donate'
+import { Route as DonateEldersIndiaRouteImport } from './routes/donate-elders-india'
+import { Route as DonateForChildrenRouteImport } from './routes/donate-for-children'
+import { Route as GroceriesRouteImport } from './routes/groceries'
+import { Route as OldAgeHomeRouteImport } from './routes/old-age-home'
+import { Route as OrphanageRouteImport } from './routes/orphanage'
+import { Route as SponsorEducationRouteImport } from './routes/sponsor-education'
+import { Route as WomenEmpowermentRouteImport } from './routes/women-empowerment'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as BeneficiariesIdRouteImport } from './routes/beneficiaries.$id'
 import { Route as ApiPublicSeedKnowledgeRouteImport } from './routes/api/public/seed-knowledge'
 
-const WomenEmpowermentRoute = WomenEmpowermentRouteImport.update({
-  id: '/women-empowerment',
-  path: '/women-empowerment',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SponsorEducationRoute = SponsorEducationRouteImport.update({
-  id: '/sponsor-education',
-  path: '/sponsor-education',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrphanageRoute = OrphanageRouteImport.update({
-  id: '/orphanage',
-  path: '/orphanage',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OldAgeHomeRoute = OldAgeHomeRouteImport.update({
-  id: '/old-age-home',
-  path: '/old-age-home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GroceriesRoute = GroceriesRouteImport.update({
-  id: '/groceries',
-  path: '/groceries',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonateForChildrenRoute = DonateForChildrenRouteImport.update({
-  id: '/donate-for-children',
-  path: '/donate-for-children',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonateEldersIndiaRoute = DonateEldersIndiaRouteImport.update({
-  id: '/donate-elders-india',
-  path: '/donate-elders-india',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonateRoute = DonateRouteImport.update({
-  id: '/donate',
-  path: '/donate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CrecheRoute = CrecheRouteImport.update({
-  id: '/creche',
-  path: '/creche',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CharityForFoodRoute = CharityForFoodRouteImport.update({
-  id: '/charity-for-food',
-  path: '/charity-for-food',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -86,19 +36,69 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CharityForFoodRoute = CharityForFoodRouteImport.update({
+  id: '/charity-for-food',
+  path: '/charity-for-food',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BeneficiariesIdRoute = BeneficiariesIdRouteImport.update({
-  id: '/beneficiaries/$id',
-  path: '/beneficiaries/$id',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CrecheRoute = CrecheRouteImport.update({
+  id: '/creche',
+  path: '/creche',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateEldersIndiaRoute = DonateEldersIndiaRouteImport.update({
+  id: '/donate-elders-india',
+  path: '/donate-elders-india',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateForChildrenRoute = DonateForChildrenRouteImport.update({
+  id: '/donate-for-children',
+  path: '/donate-for-children',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroceriesRoute = GroceriesRouteImport.update({
+  id: '/groceries',
+  path: '/groceries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldAgeHomeRoute = OldAgeHomeRouteImport.update({
+  id: '/old-age-home',
+  path: '/old-age-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrphanageRoute = OrphanageRouteImport.update({
+  id: '/orphanage',
+  path: '/orphanage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorEducationRoute = SponsorEducationRouteImport.update({
+  id: '/sponsor-education',
+  path: '/sponsor-education',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WomenEmpowermentRoute = WomenEmpowermentRouteImport.update({
+  id: '/women-empowerment',
+  path: '/women-empowerment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeneficiariesIdRoute = BeneficiariesIdRouteImport.update({
+  id: '/beneficiaries/$id',
+  path: '/beneficiaries/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicSeedKnowledgeRoute = ApiPublicSeedKnowledgeRouteImport.update({
@@ -240,81 +240,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/women-empowerment': {
-      id: '/women-empowerment'
-      path: '/women-empowerment'
-      fullPath: '/women-empowerment'
-      preLoaderRoute: typeof WomenEmpowermentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sponsor-education': {
-      id: '/sponsor-education'
-      path: '/sponsor-education'
-      fullPath: '/sponsor-education'
-      preLoaderRoute: typeof SponsorEducationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orphanage': {
-      id: '/orphanage'
-      path: '/orphanage'
-      fullPath: '/orphanage'
-      preLoaderRoute: typeof OrphanageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/old-age-home': {
-      id: '/old-age-home'
-      path: '/old-age-home'
-      fullPath: '/old-age-home'
-      preLoaderRoute: typeof OldAgeHomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/groceries': {
-      id: '/groceries'
-      path: '/groceries'
-      fullPath: '/groceries'
-      preLoaderRoute: typeof GroceriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donate-for-children': {
-      id: '/donate-for-children'
-      path: '/donate-for-children'
-      fullPath: '/donate-for-children'
-      preLoaderRoute: typeof DonateForChildrenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donate-elders-india': {
-      id: '/donate-elders-india'
-      path: '/donate-elders-india'
-      fullPath: '/donate-elders-india'
-      preLoaderRoute: typeof DonateEldersIndiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donate': {
-      id: '/donate'
-      path: '/donate'
-      fullPath: '/donate'
-      preLoaderRoute: typeof DonateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/creche': {
-      id: '/creche'
-      path: '/creche'
-      fullPath: '/creche'
-      preLoaderRoute: typeof CrecheRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/charity-for-food': {
-      id: '/charity-for-food'
-      path: '/charity-for-food'
-      fullPath: '/charity-for-food'
-      preLoaderRoute: typeof CharityForFoodRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -324,18 +254,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/charity-for-food': {
+      id: '/charity-for-food'
+      path: '/charity-for-food'
+      fullPath: '/charity-for-food'
+      preLoaderRoute: typeof CharityForFoodRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/beneficiaries/$id': {
-      id: '/beneficiaries/$id'
-      path: '/beneficiaries/$id'
-      fullPath: '/beneficiaries/$id'
-      preLoaderRoute: typeof BeneficiariesIdRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creche': {
+      id: '/creche'
+      path: '/creche'
+      fullPath: '/creche'
+      preLoaderRoute: typeof CrecheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate-elders-india': {
+      id: '/donate-elders-india'
+      path: '/donate-elders-india'
+      fullPath: '/donate-elders-india'
+      preLoaderRoute: typeof DonateEldersIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate-for-children': {
+      id: '/donate-for-children'
+      path: '/donate-for-children'
+      fullPath: '/donate-for-children'
+      preLoaderRoute: typeof DonateForChildrenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/groceries': {
+      id: '/groceries'
+      path: '/groceries'
+      fullPath: '/groceries'
+      preLoaderRoute: typeof GroceriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old-age-home': {
+      id: '/old-age-home'
+      path: '/old-age-home'
+      fullPath: '/old-age-home'
+      preLoaderRoute: typeof OldAgeHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orphanage': {
+      id: '/orphanage'
+      path: '/orphanage'
+      fullPath: '/orphanage'
+      preLoaderRoute: typeof OrphanageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsor-education': {
+      id: '/sponsor-education'
+      path: '/sponsor-education'
+      fullPath: '/sponsor-education'
+      preLoaderRoute: typeof SponsorEducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/women-empowerment': {
+      id: '/women-empowerment'
+      path: '/women-empowerment'
+      fullPath: '/women-empowerment'
+      preLoaderRoute: typeof WomenEmpowermentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -343,6 +336,13 @@ declare module '@tanstack/react-router' {
       path: '/api/chat'
       fullPath: '/api/chat'
       preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beneficiaries/$id': {
+      id: '/beneficiaries/$id'
+      path: '/beneficiaries/$id'
+      fullPath: '/beneficiaries/$id'
+      preLoaderRoute: typeof BeneficiariesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/seed-knowledge': {

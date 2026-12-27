@@ -2,8 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { DonorboxPopupButton } from "@/components/DonorboxPopupButton";
 import heroImg from "@/assets/seruds/orphan-group.jpg";
 import elderlyImg from "@/assets/seruds/old-age.jpg";
-import orphanImg from "@/assets/seruds/orphan-600.jpg";
-import eduImg from "@/assets/seruds/sponsor-child.jpg";
+import orphanImg from "@/assets/seruds/orphanage-program.jpg.asset.json";
+import eduImg from "@/assets/seruds/education-program.jpg.asset.json";
+import crecheImg from "@/assets/seruds/creche-program.jpg.asset.json";
+import groceriesImg from "@/assets/seruds/elder-groceries-program.jpg.asset.json";
+import womenImg from "@/assets/seruds/women-training-program.jpg.asset.json";
 import aboutBgImg from "@/assets/seruds/ngo-for-elders.jpg";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -96,12 +99,12 @@ function ImpactStats() {
 
 function Programs() {
   const programs = [
-    { title: "Orphanage & Joy Home", img: orphanImg, desc: "Safe shelter, nutrition, and education for abandoned children in our Joy Home.", price: "From $30/mo", to: "/orphanage" as const },
-    { title: "Sponsor Child Education", img: eduImg, desc: "Books, uniforms, fees, and mentoring — for just $360/year, give a child a future.", price: "$360/year", to: "/sponsor-education" as const },
+    { title: "Orphanage & Joy Home", img: orphanImg.url, desc: "Safe shelter, nutrition, and education for abandoned children in our Joy Home.", price: "From $30/mo", to: "/orphanage" as const },
+    { title: "Sponsor Child Education", img: eduImg.url, desc: "Books, uniforms, fees, and mentoring — for just $360/year, give a child a future.", price: "$360/year", to: "/sponsor-education" as const },
     { title: "Happy Old Age Home", img: elderlyImg, desc: "Care, meals, and dignity for destitute elderly women in their golden years.", price: "From $36/mo", to: "/old-age-home" as const },
-    { title: "Creche Program", img: eduImg, desc: "Safe daycare for children of daily-wage workers — meals, learning and care from morning till evening.", price: "Sponsor a child", to: "/creche" as const },
-    { title: "Monthly Groceries for Elders", img: elderlyImg, desc: "Sponsor a destitute elderly woman with a full month of groceries delivered to her door.", price: "$36/month", to: "/groceries" as const },
-    { title: "Women Empowerment", img: orphanImg, desc: "Sponsor a sewing machine and tailoring & embroidery training for a rural woman.", price: "$100 one-time", to: "/women-empowerment" as const },
+    { title: "Creche Program", img: crecheImg.url, desc: "Safe daycare for children of daily-wage workers — meals, learning and care from morning till evening.", price: "Sponsor a child", to: "/creche" as const },
+    { title: "Monthly Groceries for Elders", img: groceriesImg.url, desc: "Sponsor a destitute elderly woman with a full month of groceries delivered to her door.", price: "$36/month", to: "/groceries" as const },
+    { title: "Women Empowerment", img: womenImg.url, desc: "Sponsor a sewing machine and tailoring & embroidery training for a rural woman.", price: "$100 one-time", to: "/women-empowerment" as const },
   ];
   return (
     <section id="programs" className="py-20">
