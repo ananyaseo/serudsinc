@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProgramPageLayout } from "@/components/ProgramPageLayout";
-import img from "@/assets/seruds/sponsor-child.jpg";
+import crecheHeroAsset from "@/assets/seruds/creche-program.jpg.asset.json";
+import crecheContentAsset from "@/assets/seruds/creche-9.jpg.asset.json";
+
+const CRECHE_HERO_IMG = `https://serudsinc.lovable.app${crecheHeroAsset.url}`;
+const CRECHE_CONTENT_IMG = `https://serudsinc.lovable.app${crecheContentAsset.url}`;
 
 export const Route = createFileRoute("/creche")({
   head: () => ({
@@ -9,6 +13,10 @@ export const Route = createFileRoute("/creche")({
       { name: "description", content: "SERUDS daycare centers offer a safe haven for children of daily-wage workers in Kurnool, Andhra Pradesh — meals, learning and care from morning till evening." },
       { property: "og:title", content: "Donate to SERUDS Creche Program" },
       { property: "og:description", content: "Safe daycare for children of poor workers in Kurnool, India." },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: CRECHE_HERO_IMG },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: CRECHE_HERO_IMG },
     ],
   }),
   component: CrechePage,
@@ -20,8 +28,12 @@ function CrechePage() {
       eyebrow="Creche Program"
       title="Donate to SERUDS Creche Program"
       lead="SERUDS daycare centers offer a safe haven for children of daily-wage workers from morning till evening."
-      heroImg={img}
+      heroImg={CRECHE_HERO_IMG}
       heroAlt="Children at a SERUDS daycare creche in Kurnool"
+      contentImg={CRECHE_CONTENT_IMG}
+      contentAlt="Children learning with a caregiver at a SERUDS daycare creche"
+      contentWidth={1080}
+      contentHeight={720}
     >
       <h2>Safe Daycare for Children of Poor Workers</h2>
       <p>

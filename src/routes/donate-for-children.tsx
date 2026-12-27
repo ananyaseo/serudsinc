@@ -5,10 +5,10 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { DonorboxEmbed } from "@/components/DonorboxEmbed";
 import creche6 from "@/assets/seruds/creche-6.jpg";
 import sponsorGirlsImg from "@/assets/seruds/sponsor-girls-education.jpg";
-import HERO_IMG from "@/assets/seruds/children-hero.jpg";
-import ABOUT_IMG from "@/assets/seruds/children-orphanage.jpg";
-import STORY_IMG from "@/assets/seruds/children-daycare-story.jpg";
+import HERO_IMG from "@/assets/seruds/orphan-600.jpg";
+import storyAsset from "@/assets/seruds/orphanage-group-photo-800.jpg.asset.json";
 import ORPHANAGE_IMG from "@/assets/seruds/children-orphanage.jpg";
+const STORY_IMG = `https://serudsinc.lovable.app${storyAsset.url}`;
 const SPONSOR_EDU_IMG = sponsorGirlsImg;
 const DAYCARE_IMG = creche6;
 
@@ -27,7 +27,8 @@ export const Route = createFileRoute("/donate-for-children")({
         content:
           "Rewrite a child's story — orphan care, education, day-care and protection through SERUDS Inc.",
       },
-      { property: "og:image", content: HERO_IMG },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: DonateForChildrenPage,
@@ -64,6 +65,9 @@ function DonateForChildrenPage() {
               <img
                 src={HERO_IMG}
                 alt="Underprivileged children supported by SERUDS in India"
+                width={600}
+                height={598}
+                fetchPriority="high"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
@@ -230,7 +234,9 @@ function DonateForChildrenPage() {
             <div className="mx-auto w-fit overflow-hidden rounded-2xl ring-1 ring-primary-foreground/20">
               <img
                 src={STORY_IMG}
-                alt="Children at a SERUDS day-care center in Kurnool"
+                alt="Children at a SERUDS children's home in Kurnool"
+                width={800}
+                height={467}
                 className="h-80 w-auto object-cover"
                 loading="lazy"
               />

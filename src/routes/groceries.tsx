@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProgramPageLayout } from "@/components/ProgramPageLayout";
 import img from "@/assets/seruds/old-age.jpg";
+import groceriesContentAsset from "@/assets/seruds/sponsor-monthly-groceries-elderly.jpg.asset.json";
+
+const GROCERIES_CONTENT_IMG = `https://serudsinc.lovable.app${groceriesContentAsset.url}`;
 
 export const Route = createFileRoute("/groceries")({
   head: () => ({
@@ -9,6 +12,8 @@ export const Route = createFileRoute("/groceries")({
       { name: "description", content: "Sponsor a destitute elderly woman in Kurnool with monthly groceries for just USD 36/month. Rice, dal, oil, vegetables and essentials delivered to her door." },
       { property: "og:title", content: "Sponsor Free Groceries for Elders" },
       { property: "og:description", content: "USD 36/month sponsors monthly groceries for a poor elder in Kurnool, India." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: GroceriesPage,
@@ -22,6 +27,10 @@ function GroceriesPage() {
       lead="Sponsor a destitute elderly woman in Kurnool with monthly groceries for just USD 36/month."
       heroImg={img}
       heroAlt="An elderly woman receiving monthly groceries from SERUDS"
+      contentImg={GROCERIES_CONTENT_IMG}
+      contentAlt="Elderly women with monthly groceries supplied by SERUDS"
+      contentWidth={1920}
+      contentHeight={1080}
     >
       <h2>A Month of Dignity for Just USD 36</h2>
       <p>
