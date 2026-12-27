@@ -1,0 +1,3 @@
+- [x] Remove the selected public access rules for assistant records.
+- [x] Preserve guest chat and ratings with server-verified private sessions.
+- [x] Verify session isolation, chat, and feedback; update selected security findings.

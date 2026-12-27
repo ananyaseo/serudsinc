@@ -54,15 +54,18 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          session_token_hash: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
+          session_token_hash?: string | null
         }
         Update: {
           created_at?: string
           id?: string
+          session_token_hash?: string | null
         }
         Relationships: []
       }

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { z } from "zod";
+import { createSessionToken, hashSessionToken, ownsSession, sessionCredentials } from "@/lib/chat-session.server";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1";
 const EMBEDDING_MODEL = "openai/text-embedding-3-small";
@@ -56,27 +57,29 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const parsedInput = z.object({
+          question: z.string().trim().min(1).max(1000),
+          sessionId: sessionCredentials.shape.sessionId.nullish(),
+          sessionToken: sessionCredentials.shape.sessionToken.nullish(),
+        }).safeParse(await request.json().catch(() => null));
+        if (!parsedInput.success) return Response.json({ error: "Invalid question or session" }, { status: 400 });
+        const body = parsedInput.data;
+        const question = body.question;
+        if (body.sessionId && (!body.sessionToken || !await ownsSession(body.sessionId, body.sessionToken)))
+          return Response.json({ error: "Invalid chat session" }, { status: 403 });
         const apiKey = process.env.LOVABLE_API_KEY;
-        if (!apiKey) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
-
-        let body: { question?: string; sessionId?: string | null };
-        try {
-          body = await request.json();
-        } catch {
-          return new Response("Invalid JSON", { status: 400 });
-        }
-        const question = (body.question ?? "").trim();
-        if (!question || question.length > 1000)
-          return new Response("Question must be 1-1000 chars", { status: 400 });
+        if (!apiKey) return Response.json({ error: "AI service unavailable" }, { status: 500 });
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
         // Session
         let sessionId: string;
+        const sessionToken = body.sessionId ? body.sessionToken! : createSessionToken();
         if (body.sessionId) {
           sessionId = body.sessionId;
         } else {
           const { data, error } = await supabaseAdmin
             .from("chat_sessions")
-            .insert({})
+            .insert({ session_token_hash: await hashSessionToken(sessionToken) })
             .select("id")
             .single();
           if (error || !data) return new Response("Session create failed", { status: 500 });
@@ -110,19 +113,21 @@ export const Route = createFileRoute("/api/chat")({
           "I could not find a reliable answer in the SERUDS knowledge base. Please contact us for assistance.";
 
         if (chunks.length === 0) {
-          await supabaseAdmin.from("chat_messages").insert({
+          const { data: fallbackMessage } = await supabaseAdmin.from("chat_messages").insert({
             session_id: sessionId,
             role: "assistant",
             content: fallback,
             sources: [],
-          });
+          }).select("id").single();
           return Response.json({
             sessionId,
+            sessionToken,
+            messageId: fallbackMessage?.id ?? null,
             answer: fallback,
             sources: [],
             images: [],
             followups: [],
-          });
+          }, { headers: { "Cache-Control": "no-store" } });
         }
 
         const contextBlock = chunks
@@ -205,12 +210,13 @@ export const Route = createFileRoute("/api/chat")({
 
         return Response.json({
           sessionId,
+          sessionToken,
           messageId: msgRow?.id ?? null,
           answer,
           sources,
           images,
           followups,
-        });
+        }, { headers: { "Cache-Control": "no-store" } });
       },
     },
   },

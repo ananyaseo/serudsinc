@@ -23,6 +23,7 @@ import { Route as OrphanageRouteImport } from './routes/orphanage'
 import { Route as SponsorEducationRouteImport } from './routes/sponsor-education'
 import { Route as WomenEmpowermentRouteImport } from './routes/women-empowerment'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiChatFeedbackRouteImport } from './routes/api/chat-feedback'
 import { Route as BeneficiariesIdRouteImport } from './routes/beneficiaries.$id'
 import { Route as ApiPublicSeedKnowledgeRouteImport } from './routes/api/public/seed-knowledge'
 
@@ -96,6 +97,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatFeedbackRoute = ApiChatFeedbackRouteImport.update({
+  id: '/api/chat-feedback',
+  path: '/api/chat-feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BeneficiariesIdRoute = BeneficiariesIdRouteImport.update({
   id: '/beneficiaries/$id',
   path: '/beneficiaries/$id',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/sponsor-education': typeof SponsorEducationRoute
   '/women-empowerment': typeof WomenEmpowermentRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/chat-feedback': typeof ApiChatFeedbackRoute
   '/beneficiaries/$id': typeof BeneficiariesIdRoute
   '/api/public/seed-knowledge': typeof ApiPublicSeedKnowledgeRoute
 }
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/sponsor-education': typeof SponsorEducationRoute
   '/women-empowerment': typeof WomenEmpowermentRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/chat-feedback': typeof ApiChatFeedbackRoute
   '/beneficiaries/$id': typeof BeneficiariesIdRoute
   '/api/public/seed-knowledge': typeof ApiPublicSeedKnowledgeRoute
 }
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/sponsor-education': typeof SponsorEducationRoute
   '/women-empowerment': typeof WomenEmpowermentRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/chat-feedback': typeof ApiChatFeedbackRoute
   '/beneficiaries/$id': typeof BeneficiariesIdRoute
   '/api/public/seed-knowledge': typeof ApiPublicSeedKnowledgeRoute
 }
@@ -179,6 +188,7 @@ export interface FileRouteTypes {
     | '/sponsor-education'
     | '/women-empowerment'
     | '/api/chat'
+    | '/api/chat-feedback'
     | '/beneficiaries/$id'
     | '/api/public/seed-knowledge'
   fileRoutesByTo: FileRoutesByTo
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/sponsor-education'
     | '/women-empowerment'
     | '/api/chat'
+    | '/api/chat-feedback'
     | '/beneficiaries/$id'
     | '/api/public/seed-knowledge'
   id:
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/sponsor-education'
     | '/women-empowerment'
     | '/api/chat'
+    | '/api/chat-feedback'
     | '/beneficiaries/$id'
     | '/api/public/seed-knowledge'
   fileRoutesById: FileRoutesById
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   SponsorEducationRoute: typeof SponsorEducationRoute
   WomenEmpowermentRoute: typeof WomenEmpowermentRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiChatFeedbackRoute: typeof ApiChatFeedbackRoute
   BeneficiariesIdRoute: typeof BeneficiariesIdRoute
   ApiPublicSeedKnowledgeRoute: typeof ApiPublicSeedKnowledgeRoute
 }
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat-feedback': {
+      id: '/api/chat-feedback'
+      path: '/api/chat-feedback'
+      fullPath: '/api/chat-feedback'
+      preLoaderRoute: typeof ApiChatFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/beneficiaries/$id': {
       id: '/beneficiaries/$id'
       path: '/beneficiaries/$id'
@@ -370,6 +390,7 @@ const rootRouteChildren: RootRouteChildren = {
   SponsorEducationRoute: SponsorEducationRoute,
   WomenEmpowermentRoute: WomenEmpowermentRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiChatFeedbackRoute: ApiChatFeedbackRoute,
   BeneficiariesIdRoute: BeneficiariesIdRoute,
   ApiPublicSeedKnowledgeRoute: ApiPublicSeedKnowledgeRoute,
 }

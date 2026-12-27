@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, ThumbsUp, ThumbsDown, ExternalLink, Sparkles } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 
 type Source = { title: string; url: string | null; org: string };
 type Message = {
@@ -30,6 +29,7 @@ export function AiAssistantWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionToken, setSessionToken] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -57,7 +57,7 @@ export function AiAssistantWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: question.trim(), sessionId }),
+        body: JSON.stringify({ question: question.trim(), sessionId, sessionToken }),
       });
 
       if (!res.ok) {
@@ -67,6 +67,7 @@ export function AiAssistantWidget() {
 
       const data = await res.json();
       if (data.sessionId && !sessionId) setSessionId(data.sessionId);
+      if (data.sessionToken) setSessionToken(data.sessionToken);
 
       setMessages((m) => [
         ...m,
@@ -100,22 +101,20 @@ export function AiAssistantWidget() {
   }
 
   async function rate(msg: Message, rating: 1 | -1) {
-    if (msg.feedback) return;
-    setMessages((curr) =>
-      curr.map((m) => (m.id === msg.id ? { ...m, feedback: rating } : m)),
-    );
-    const userQ = (() => {
-      const idx = messages.findIndex((m) => m.id === msg.id);
-      for (let i = idx - 1; i >= 0; i--) if (messages[i].role === "user") return messages[i].content;
-      return null;
-    })();
-    await supabase.from("user_feedback").insert({
-      session_id: sessionId,
-      message_id: msg.messageId ?? null,
-      question: userQ,
-      answer: msg.content,
-      rating,
-    });
+    if (msg.feedback || !sessionId || !sessionToken || !msg.messageId) return;
+    try {
+      const response = await fetch("/api/chat-feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, sessionToken, messageId: msg.messageId, rating }),
+      });
+      if (!response.ok) return;
+      setMessages((curr) =>
+        curr.map((m) => (m.id === msg.id ? { ...m, feedback: rating } : m)),
+      );
+    } catch {
+      // Leave the controls enabled so a failed submission can be retried.
+    }
   }
 
   return (

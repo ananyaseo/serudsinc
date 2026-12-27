@@ -1,0 +1,13 @@
+ALTER TABLE public.chat_sessions ADD COLUMN session_token_hash text;
+DROP POLICY "anyone can insert message" ON public.chat_messages;
+DROP POLICY "anyone can read messages" ON public.chat_messages;
+DROP POLICY "anyone can create session" ON public.chat_sessions;
+DROP POLICY "anyone can read sessions" ON public.chat_sessions;
+DROP POLICY "anyone can read feedback" ON public.user_feedback;
+DROP POLICY "anyone can submit feedback" ON public.user_feedback;
+REVOKE ALL ON TABLE public.chat_sessions, public.chat_messages, public.user_feedback FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.chat_sessions, public.chat_messages, public.user_feedback TO service_role;
+ALTER TABLE public.chat_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.chat_messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.user_feedback ENABLE ROW LEVEL SECURITY;
+COMMENT ON COLUMN public.chat_sessions.session_token_hash IS 'SHA-256 digest of the guest session capability; only trusted server handlers may access this value.';
